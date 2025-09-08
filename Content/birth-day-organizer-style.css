@@ -1,0 +1,155 @@
+﻿body {    
+    margin-left:15px;
+}
+
+@keyframes titleColor {
+    from {
+        color: red;
+    }
+
+    to {
+        color: green;
+    }
+}
+#title {
+    color: black;
+    animation: titleColor;
+    animation-duration: 4s;    
+}
+/*upload a textfile - fieldset*******************/
+#upload-file-fieldset {
+    width: 440px;
+    height: 100px;
+    margin-top:50px;
+}
+
+#upload-file-hidden-textbox{
+    margin-top: 45px;
+    width: 250px;
+    /*display:none;*/
+}
+
+
+#upload-file-widget-input {
+    margin-top: 40px;
+    margin-left: 10px;
+    width:320px;
+
+}
+
+
+#upload-file-upload-button {
+    display: block;
+    height: 18px;
+    width: 70px;
+    border-style: solid;
+    border-bottom-style: ridge;
+    border-color: gray;
+    border-width: 1px;
+    background-color: gainsboro;
+    text-align: center;   
+    font-size: smaller;
+     margin-top: -19px;
+    margin-left: 350px;
+}
+
+
+/*Add and delete table entry - form*****************/
+
+.button {
+    display: block;
+    height: 30px;
+    width: 70px;
+    border-style: solid;
+    border-bottom-style: ridge;
+    border-color: gray;
+    border-width: 1px;
+    background-color: gainsboro;
+    text-align: center;
+    font-size: smaller;
+}
+/* Button to open the add entry contact form */
+#table-access-add-button {
+    display: block;
+    height: 30px;
+    width: 70px;
+    border-style: solid;
+    border-bottom-style: ridge;
+    border-color: gray;
+    border-width: 1px;
+    background-color: gainsboro;
+    text-align: center;
+    font-size: smaller;
+    margin-top: 30px;
+    margin-left: 30px;
+}
+
+/* The add entry popup form - hidden by default*/
+.entry-popup-form {
+    display: none;
+    position: fixed;
+    bottom: 0px;
+    right: 15px;
+    border: 3px solid gainsboro;
+    z-index: 9;
+}
+
+#add-entry-form {
+    position: absolute;
+    left: 200px;
+    top: 100px;
+    width: 210px;
+    height: 270px;
+}
+
+#add-entry-form-container {
+    width: 190px;
+    height: 250px;
+    background-color: white;
+    padding: 10px;
+}
+
+#add-entry-create-button {
+    margin-top: 20px;
+    text-align: center;
+    }
+
+#add-entry-cancel-button {
+    margin-top: -32px;
+    margin-left: 81px;
+    text-align: center;
+}
+
+#table-access-delete-button {
+    display: block;
+    height: 30px;
+    width: 70px;
+    border-style: solid;
+    border-bottom-style: ridge;
+    border-color: gray;
+    border-width: 1px;
+    background-color: gainsboro;
+    text-align: center;
+    font-size: smaller;
+    margin-top: -32px;
+    margin-left: 150px;
+}
+
+
+
+/*table data - table ******************************/
+
+#data-table {
+    margin-top: 30px;
+    background-color: ivory;
+}
+#table-data-firstname-column {
+    text-align: center;
+}
+#table-data-lastname-column {
+    text-align: center;
+}
+#table-data-date-column {
+    text-align: center;
+    /*width: 90px;*/
+}

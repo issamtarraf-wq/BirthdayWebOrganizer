@@ -1,0 +1,117 @@
+﻿@{
+    Layout = null;
+}
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    
+    <link rel="stylesheet" type="text/css" href="~/Content/birth-day-organizer-style.css" />
+    
+    
+</head>
+<body>
+    <h3 id="title">GeburtstagsTabelle</h3>
+
+    <fieldset id="upload-file-fieldset">
+        <legend>Lade ein Geburtstags-TextFile</legend>        
+        <input type="file"  id="upload-file-widget-input">
+        <div id="upload-file-upload-button">
+            Upload
+        </div>
+    </fieldset> 
+    
+
+    <div class="table-access-button" id="table-access-add-button">Eintrag hinzufügen</div>
+
+    <div class="entry-popup-form" id="add-entry-form">
+        <form id="add-entry-form-container">
+            <h5>Erstelle einen neuen Eintrag</h5>
+
+            @Html.Label("Vorname: ")
+            <br />
+            <input type="text" id="first-name-input" style="width: 100px" />
+            <br />
+            @Html.Label("Nachname: ")
+            <br />
+            <input type="text" id="last-name-input" style="width: 100px" />
+            <br />
+            @Html.Label("Geburtsdatum: ")
+            <br />
+            <input type="text" id="birth-day-input" style="width: 100px" />
+
+            <div class="button" id="add-entry-create-button">Eintrag- erstellen</div>
+            <div class="button" id="add-entry-cancel-button">Abbrechen</div>
+        </form>
+    </div>
+
+
+
+    <div class="table-access-button" id="table-access-delete-button">Eintrag löschen</div>      
+   
+    <table id="data-table">
+        <thead>
+            <tr style="width:40%">
+                <th>@Html.Label("Vorname")</th>
+                <th>@Html.Label("Nachname")</th>
+                <th>@Html.Label("Geburtsdatum")</th>
+            </tr>
+        </thead>
+        <tbody id="data-table-tbody"></tbody>
+    </table>
+
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            browseFile();
+            handleUploadFile();
+            handleAddEntry();
+
+        });
+      
+        function handleAddEntry() {
+            $('#table-access-add-button').on("click", function (e) {
+                $('#add-entry-form').slideToggle();
+                $('#add-entry-create-button').on("click", function () {
+                    $.post('@Url.Action("CreateTableEntry","BirthDayOrganizer")',
+                        {
+                            url: $('#upload-file-widget-input').val(),
+                            firstName: $('#first-name-input').val(),
+                            lastName: $('#first-name-input').val(),
+                            birthday: $('#first-name-input').val(),
+                        },
+                        function (data) {
+                            $('#data-table-tbody').html(data);
+                        }
+                    );
+                });
+            });
+        }
+        
+        function handleUploadFile() {
+            $('#upload-file-upload-button').on("click", function (e) {
+                $.post('@Url.Action("BirthDayTable", "BirthDayOrganizer")', { url: $('#upload-file-widget-input').val() }, function (data) {
+                    $('#data-table-tbody').html(data);                    
+                });
+
+            });
+        }
+        
+        function browseFile() {
+            $('#upload-file-widget-input').on("change", function (e) {
+                var url = $('#upload-file-widget-input').val();
+              
+            });
+        }
+
+    </script>
+
+
+</body>
+</html>
